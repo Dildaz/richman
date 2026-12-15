@@ -1,4 +1,10 @@
+Data/level1
 Data/sharedassets0.assets.resS
+Data/sharedassets1.assets
 Data/sharedassets1.assets.resS
+Il2CppOutputProject/IL2CPP/build/deploy_arm64/System.Private.CoreLib.dll
+Il2CppOutputProject/IL2CPP/build/deploy_arm64/System.Private.Xml.dll
+Il2CppOutputProject/IL2CPP/build/deploy_x86_64/System.Private.CoreLib.dll
+Il2CppOutputProject/IL2CPP/build/deploy_x86_64/System.Private.Xml.dll
 Libraries/libiPhone-lib.a
 Libraries/libil2cpp.a
