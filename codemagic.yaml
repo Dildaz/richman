@@ -109,7 +109,7 @@ workflows:
   ship-to-lambdatest:
     name: Ship Built IPA to LambdaTest (Cloud-to-Cloud)
     max_build_duration: 15
-    instance_type: linux_x2
+    instance_type: mac_mini_m2
     environment:
       groups:
         - lambdatest_ship
