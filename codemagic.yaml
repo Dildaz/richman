@@ -105,3 +105,31 @@ workflows:
         auth: integration
         submit_to_testflight: true
         submit_to_app_store: false
+
+  ship-to-lambdatest:
+    name: Ship Built IPA to LambdaTest (Cloud-to-Cloud)
+    max_build_duration: 15
+    instance_type: linux_x2
+    environment:
+      groups:
+        - lambdatest_ship
+      vars:
+        IPA_ARTIFACT_URL: "https://api.codemagic.io/artifacts/784c9e84-d108-48ef-9201-3174a6fb83e9/816545b9-9c7b-4571-a6d0-d45c66c01674/RichmanRoyalCityLifeSim.ipa"
+        LT_USER: "mouadchichiii@gmail.com"
+        APP_NAME: "RichmanRoyalCityLifeSim"
+    scripts:
+      - name: Download IPA from Codemagic & Upload Directly to LambdaTest
+        script: |
+          set -e
+          echo "Downloading IPA from Codemagic cloud..."
+          curl -fL -H "x-auth-token: $CM_API_TOKEN" "$IPA_ARTIFACT_URL" -o /tmp/RichmanRoyalCityLifeSim.ipa
+          ls -lh /tmp/RichmanRoyalCityLifeSim.ipa
+
+          echo "Uploading IPA directly to LambdaTest Real Device..."
+          curl -fS -u "$LT_USER:$LT_ACCESS_KEY" \
+            -X POST "https://manual-api.lambdatest.com/app/upload/realDevice" \
+            -F "appFile=@/tmp/RichmanRoyalCityLifeSim.ipa" \
+            -F "name=$APP_NAME" \
+            -F "custom_id=$APP_NAME"
+          echo ""
+          echo "LAMBDA_UPLOAD_DONE"
